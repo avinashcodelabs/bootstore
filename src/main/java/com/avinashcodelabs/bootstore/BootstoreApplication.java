@@ -1,5 +1,6 @@
 package com.avinashcodelabs.bootstore;
 
+import com.avinashcodelabs.bootstore.entities.User;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -7,7 +8,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class BootstoreApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(BootstoreApplication.class, args);
+        var context = SpringApplication.run(BootstoreApplication.class, args);
+        var notification = context.getBean(NotificationManager.class);
+        notification.sendNotification("Credited 500$");
+
     }
 
 }
